@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Intel: IP enrichment for Claude</title>
+<meta name="description" content="A free, open-source Claude plugin that looks up IP addresses across registries, anonymiser lists and reputation services, and gives Claude a source for every fact.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:title" content="IP Intel: IP enrichment for Claude">
+<meta property="og:description" content="Facts about an IP address, with a source for every fact, inside Claude Code and the Claude desktop app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ip-intel.sakshamanand.com/">
+<meta property="og:image" content="https://ip-intel.sakshamanand.com/icon.png">
+<meta name="theme-color" content="#0f2a3d">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">IP Intel</a>
+    <nav aria-label="Main">
+      <a href="#install">Install</a>
+      <a href="https://github.com/sakshaminabox/ip-intel">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Facts about any IP address, with a source for each one.</h1>
+      <p class="lede">IP Intel is a free, open-source plugin for Claude Code and the Claude desktop app. When an IP address comes up in an investigation, Claude looks it up across registries, anonymiser lists and reputation services, and answers from that evidence instead of from memory.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#install">Install the plugin</a>
+        <a class="btn btn-secondary" href="https://github.com/sakshaminabox/ip-intel">View the source</a>
+      </div>
+
+      <figure class="specimen" aria-labelledby="specimen-caption">
+        <p class="specimen-ip">171.25.193.25</p>
+        <ul class="facts">
+          <li class="fact"><span class="fact-value">AS198093 DFRI-AS <span class="note">Sweden</span></span><span class="fact-source">cymru</span></li>
+          <li class="fact"><span class="fact-value">171.25.193.0/24 <span class="note">registered as SE-TORNET</span></span><span class="fact-source">rdap</span></li>
+          <li class="fact flag"><span class="fact-value">Tor exit node</span><span class="fact-source">tor-exit, internetdb</span></li>
+          <li class="fact flag"><span class="fact-value">Scanning the internet <span class="note">classified malicious</span></span><span class="fact-source">greynoise</span></li>
+          <li class="fact"><span class="fact-value">abuse@dfri.net <span class="note">abuse contact</span></span><span class="fact-source">rdap</span></li>
+          <li class="fact seen"><span class="fact-value">This lookup was seen by <strong>cymru, rdap, internetdb, greynoise</strong></span><span class="fact-source">disclosed_to</span></li>
+        </ul>
+        <figcaption class="specimen-caption" id="specimen-caption">A real lookup using only the free sources, shortened. Each fact names where it came from, and the last line lists the services that saw the query.</figcaption>
+      </figure>
+    </div>
+
+    <section aria-labelledby="why">
+      <div class="prose">
+        <h2 id="why">Why it helps</h2>
+        <p>Without a tool, Claude answers questions about an IP address from what it remembers, which may be out of date or wrong. IP Intel gives it current facts: who owns the address, where it routes, whether it is a Tor exit, VPN, proxy or hosting, what past internet scans found on it, and what reputation services report.</p>
+        <p>It works the same way for an analyst triaging by hand and for an automated agent doing first-pass alert triage. Every lookup checks the same sources and returns the same structure, so a team gets consistent answers about an IP, and its paid sources such as VirusTotal or Spur are checked every time rather than only when someone remembers.</p>
+        <p>For example, an alert says a user signed in from London, then from Singapore 40 minutes later. Claude looks up the Singapore address, finds a commercial VPN exit on a hosting provider with no abuse history, and reports that this is most likely the user on a VPN rather than a second location.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <div class="install-grid">
+        <div>
+          <h3>Claude Code</h3>
+          <p>In Claude Code, run these two commands:</p>
+          <div class="code">
+            <pre><code>/plugin marketplace add sakshaminabox/ip-intel
+/plugin install ip-intel@sakshamanand</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </div>
+          <p>The first adds the plugin catalog from GitHub, so there's nothing to clone. The second installs IP Intel. When asked for settings, you can leave everything blank to start with the free sources.</p>
+          <details>
+            <summary>Claude Code needs Node.js 18.17 or later</summary>
+            <p>Check by running <code>node --version</code> in your terminal (not in the Claude prompt). If it's missing or older:</p>
+            <ul class="plain">
+              <li>macOS with Homebrew: <code>brew install node</code></li>
+              <li>Windows: <code>winget install OpenJS.NodeJS.LTS</code></li>
+              <li>Linux: your package manager or <a href="https://github.com/nvm-sh/nvm">nvm</a></li>
+              <li>Anything else: the LTS installer from <a href="https://nodejs.org">nodejs.org</a></li>
+            </ul>
+            <p>Then run <code>/reload-plugins</code> in Claude Code. If Node can't be found when a session starts, IP Intel shows a message explaining why.</p>
+          </details>
+        </div>
+        <div>
+          <h3>Claude desktop app</h3>
+          <p>Download <code>ip-intel.mcpb</code> from the <a href="https://github.com/sakshaminabox/ip-intel/releases/latest">latest release</a> and double-click it. The desktop app includes Node.js, so there's nothing else to set up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="use">
+      <div class="prose">
+        <h2 id="use">Use it</h2>
+        <p>Claude uses IP Intel on its own when IP addresses come up, so usually you don't need to do anything. To drive it directly, try:</p>
+        <ul class="prompts">
+          <li>Who owns 171.25.193.25?</li>
+          <li>Here are last night's failed logins. Anything stand out? <span>paste the logs</span></li>
+          <li>Enrich these IOCs and tell me which ones matter <span>paste a list</span></li>
+          <li>Look up 185.220.101[.]1 locally only</li>
+          <li>/ip-intel:lookup 1.1.1.1 8.8.8.8</li>
+        </ul>
+        <p>Paste addresses however you have them. Defanged forms like <code>1.2.3[.]4</code>, ports and duplicates are handled. Ask "is this bad?" and you get a short assessment with the evidence behind it.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <div class="sources">
+        <div>
+          <h3>On your computer</h3>
+          <p>Checked locally. Nobody learns which IP you asked about.</p>
+          <ul><li>Tor Project exit list</li><li>X4BNet VPN and datacenter ranges</li></ul>
+        </div>
+        <div>
+          <h3>Free services</h3>
+          <p>Work without any setup.</p>
+          <ul><li>Team Cymru IP-to-ASN</li><li>Regional internet registries (RDAP)</li><li>Shodan InternetDB</li><li>GreyNoise Community</li></ul>
+        </div>
+        <div>
+          <h3>With your own key</h3>
+          <p>Add a key to turn each one on.</p>
+          <ul><li>Spur</li><li>AbuseIPDB</li><li>VirusTotal</li><li>IPinfo</li><li>Shodan</li><li>GreyNoise</li></ul>
+        </div>
+      </div>
+      <p>Missing a source you rely on? <a href="https://github.com/sakshaminabox/ip-intel/issues/new">Open an issue</a> with the service name and a link to its API documentation.</p>
+    </section>
+
+    <section aria-labelledby="privacy">
+      <div class="prose">
+        <h2 id="privacy">Who sees your lookups</h2>
+        <p>Looking up an IP tells each service which address you're investigating. Usually that's fine. When it isn't, IP Intel lets you see and limit it.</p>
+        <ul class="plain">
+          <li>Every result lists the services that received the query.</li>
+          <li>Private and reserved addresses are never sent anywhere.</li>
+          <li>Local lookups only keeps every lookup on your computer, and Claude can't override it.</li>
+          <li>Live reverse DNS, which the IP's owner could see, stays off unless you turn it on.</li>
+          <li>Lookup results are kept in memory, never written to disk.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="keys">
+      <div class="prose">
+        <h2 id="keys">API keys</h2>
+        <p>Keys are optional and go in the plugin's settings, never in a chat. The recommended way is to keep each key in 1Password or the macOS Keychain and enter a reference such as <code>op://Private/AbuseIPDB/credential</code>. IP Intel reads the key only when a lookup needs it, holds it in memory, and never shows it to Claude.</p>
+        <p>In Claude Code, open <code>/plugin</code>, go to Installed, select IP Intel and choose Configure options. The <a href="https://github.com/sakshaminabox/ip-intel#api-keys-and-settings">README</a> has step-by-step instructions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>IP Intel is an independent, open-source project to help security responders. It is not affiliated with, endorsed by or sponsored by Anthropic or any of the services it supports. Product names and trademarks belong to their owners.</p>
+    <p>It was developed with the assistance of Claude. Its results are not definitive: a source can be wrong or out of date, and Claude's analysis can be mistaken. Confirm important findings with more than one source.</p>
+    <p>Apache License 2.0. <a href="https://github.com/sakshaminabox/ip-intel">Source on GitHub</a>. Made by <a href="https://sakshamanand.com">Saksham Anand</a>. This page loads nothing from third parties.</p>
+  </footer>
+</div>
+
+<script src="copy.js" defer></script>
+</body>
+</html>
