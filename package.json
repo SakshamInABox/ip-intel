@@ -1,0 +1,35 @@
+{
+  "name": "ip-intel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-source IP enrichment for threat intelligence, as a Claude plugin and MCP server.",
+  "type": "module",
+  "author": {
+    "name": "Saksham Anand",
+    "url": "https://sakshamanand.com"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakshaminabox/ip-intel.git"
+  },
+  "homepage": "https://github.com/sakshaminabox/ip-intel",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p .",
+    "test": "node scripts/build.mjs --tests && node --test .test-build/*.test.mjs",
+    "pack:mcpb": "node scripts/build.mjs && node scripts/pack-mcpb.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

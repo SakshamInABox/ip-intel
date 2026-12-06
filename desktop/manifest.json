@@ -1,0 +1,156 @@
+{
+  "manifest_version": "0.3",
+  "name": "ip-intel",
+  "display_name": "IP Intel",
+  "version": "0.1.0",
+  "description": "IP enrichment that helps Claude make informed decisions during security investigations.",
+  "long_description": "Gives Claude reliable facts about IP addresses during security investigations, so it can make informed decisions. It looks up who owns an IP, where it routes, whether it is Tor, a VPN, a proxy or hosting, and what reputation services say about it. Free sources work out of the box, and you can add your own AbuseIPDB, Spur, VirusTotal, GreyNoise, Shodan or IPinfo keys for more detail.",
+  "author": {
+    "name": "Saksham Anand",
+    "url": "https://sakshamanand.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sakshaminabox/ip-intel"
+  },
+  "homepage": "https://github.com/sakshaminabox/ip-intel",
+  "documentation": "https://github.com/sakshaminabox/ip-intel#readme",
+  "support": "https://github.com/sakshaminabox/ip-intel/issues",
+  "icon": "icon.png",
+  "license": "Apache-2.0",
+  "keywords": [
+    "threat-intelligence",
+    "ip",
+    "enrichment",
+    "osint",
+    "incident-response",
+    "threat-hunting",
+    "vpn-detection",
+    "tor",
+    "abuseipdb",
+    "spur"
+  ],
+  "privacy_policies": [
+    "https://github.com/sakshaminabox/ip-intel/blob/main/PRIVACY.md"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/ip-intel.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/ip-intel.mjs"
+      ],
+      "env": {
+        "IP_INTEL_CFG_ABUSEIPDB_KEY": "${user_config.abuseipdb_key}",
+        "IP_INTEL_CFG_SPUR_KEY": "${user_config.spur_key}",
+        "IP_INTEL_CFG_VIRUSTOTAL_KEY": "${user_config.virustotal_key}",
+        "IP_INTEL_CFG_GREYNOISE_KEY": "${user_config.greynoise_key}",
+        "IP_INTEL_CFG_SHODAN_KEY": "${user_config.shodan_key}",
+        "IP_INTEL_CFG_IPINFO_KEY": "${user_config.ipinfo_key}",
+        "IP_INTEL_CFG_LOCAL_LOOKUPS_ONLY": "${user_config.local_lookups_only}",
+        "IP_INTEL_CFG_ALLOW_LIVE_REVERSE_DNS": "${user_config.allow_live_reverse_dns}",
+        "IP_INTEL_CFG_DISABLED_SOURCES": "${user_config.disabled_sources}",
+        "IP_INTEL_CFG_CACHE_TTL_MINUTES": "${user_config.cache_ttl_minutes}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "ip_lookup",
+      "description": "Enrich one IP: ownership, ASN, abuse contact, geolocation, anonymizer and reputation signals."
+    },
+    {
+      "name": "ip_bulk_lookup",
+      "description": "Enrich up to 100 IPs in one call."
+    },
+    {
+      "name": "ip_intel_status",
+      "description": "Show which sources are enabled and what each discloses."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.17.0"
+    }
+  },
+  "user_config": {
+    "abuseipdb_key": {
+      "type": "string",
+      "title": "AbuseIPDB API key",
+      "description": "Optional. A free account key works (1,000 checks a day). Recommended: enter a 1Password reference (op://Vault/Item/field) or a macOS Keychain reference (keychain:service/account), and ip-intel reads the key from there when it needs it. Pasting the key itself also works. Leave blank to keep AbuseIPDB off.",
+      "sensitive": true,
+      "required": false
+    },
+    "spur_key": {
+      "type": "string",
+      "title": "Spur API token",
+      "description": "Optional. Paid. Adds VPN operator names, residential proxy detection and other anonymiser detail. Recommended: enter a 1Password reference (op://Vault/Item/field) or a macOS Keychain reference (keychain:service/account), and ip-intel reads the key from there when it needs it. Pasting the key itself also works. Leave blank to keep Spur off.",
+      "sensitive": true,
+      "required": false
+    },
+    "virustotal_key": {
+      "type": "string",
+      "title": "VirusTotal API key",
+      "description": "Optional. A free key works (4 lookups a minute). Adds antivirus engine verdicts and passive DNS. Recommended: enter a 1Password reference (op://Vault/Item/field) or a macOS Keychain reference (keychain:service/account), and ip-intel reads the key from there when it needs it. Pasting the key itself also works. Leave blank to keep VirusTotal off.",
+      "sensitive": true,
+      "required": false
+    },
+    "greynoise_key": {
+      "type": "string",
+      "title": "GreyNoise API key",
+      "description": "Optional. Without a key, GreyNoise's community lookup is still used (about 10 a day). Recommended: enter a 1Password reference (op://Vault/Item/field) or a macOS Keychain reference (keychain:service/account), and ip-intel reads the key from there when it needs it. Pasting the key itself also works. Leave blank to use the free community lookup.",
+      "sensitive": true,
+      "required": false
+    },
+    "shodan_key": {
+      "type": "string",
+      "title": "Shodan API key",
+      "description": "Optional. Paid or membership key. Adds full scan history on top of the free InternetDB data. Recommended: enter a 1Password reference (op://Vault/Item/field) or a macOS Keychain reference (keychain:service/account), and ip-intel reads the key from there when it needs it. Pasting the key itself also works. Leave blank to keep Shodan off.",
+      "sensitive": true,
+      "required": false
+    },
+    "ipinfo_key": {
+      "type": "string",
+      "title": "IPinfo token",
+      "description": "Optional. A free token adds ASN and country. Paid plans add city, VPN and hosting flags. Recommended: enter a 1Password reference (op://Vault/Item/field) or a macOS Keychain reference (keychain:service/account), and ip-intel reads the key from there when it needs it. Pasting the key itself also works. Leave blank to keep IPinfo off.",
+      "sensitive": true,
+      "required": false
+    },
+    "local_lookups_only": {
+      "type": "boolean",
+      "title": "Local lookups only",
+      "description": "Only check lists stored on this computer: the Tor exit list and known VPN and datacenter ranges. The IPs you look up are not sent to any service, but you lose ownership, ASN, location and reputation results.",
+      "default": false,
+      "required": false
+    },
+    "allow_live_reverse_dns": {
+      "type": "boolean",
+      "title": "Allow live reverse DNS lookups",
+      "description": "Looks up each IP's hostname live (a PTR query) instead of relying on hostnames other sources already hold. If the IP's owner runs their own reverse DNS server, that server receives the query, so they could see that someone looked them up. Most people can leave this off. Default: false.",
+      "default": false,
+      "required": false
+    },
+    "disabled_sources": {
+      "type": "string",
+      "title": "Sources to switch off",
+      "description": "Comma-separated source ids to never use, for example a service your organisation hasn't approved: greynoise,rdap. Ids: tor-exit, x4b-vpn, cymru, rdap, internetdb, greynoise, spur, abuseipdb, virustotal, ipinfo, shodan, ptr. Default: none.",
+      "default": "",
+      "required": false
+    },
+    "cache_ttl_minutes": {
+      "type": "number",
+      "title": "Reuse results for (minutes)",
+      "description": "Asking about the same IP again within this time reuses the earlier result, so it doesn't repeat the lookup or spend API quota. Results are kept in memory only, never written to disk, and cleared when Claude restarts. 0 turns this off. Default: 60.",
+      "default": 60,
+      "min": 0,
+      "max": 1440,
+      "required": false
+    }
+  }
+}

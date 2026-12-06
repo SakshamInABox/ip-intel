@@ -1,0 +1,12 @@
+{
+  "keys": {
+    "abuseipdb": "op://Security/AbuseIPDB/credential",
+    "spur": "keychain:ip-intel/spur",
+    "virustotal": "op://Security/VirusTotal/credential"
+  },
+  "local_lookups_only": false,
+  "allow_live_reverse_dns": false,
+  "disabled_sources": [],
+  "cache_ttl_minutes": 60,
+  "timeout_seconds": 10
+}

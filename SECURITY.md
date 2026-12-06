@@ -1,0 +1,26 @@
+# Security policy
+
+## Reporting a vulnerability
+
+Please report vulnerabilities privately through GitHub's
+[private vulnerability reporting](https://github.com/sakshaminabox/ip-intel/security/advisories/new),
+not through a public issue. Include steps to reproduce and the impact. You should get an
+acknowledgement within a week.
+
+## In scope
+
+- An API key leaking into tool output, logs, error messages or disk
+- A private or special-purpose address being sent to any source
+- A source running despite local lookups only, a switched-off source, or live reverse DNS being off
+- Provider responses that can make the server misbehave (crash, hang, write files) or that
+  are passed through in a way that steers Claude
+- Command injection through secret references (`op://`, `keychain:`)
+
+## Design notes for reviewers
+
+- Secret references run through `execFile` with fixed arguments (no shell), and they are
+  checked against strict patterns first.
+- Inputs are validated with `net.isIP` before any network call. IP strings are the only
+  user-controlled part of a provider URL.
+- `server/ip-intel.mjs` is generated from `src/` by `npm run build`. CI should rebuild it and
+  fail if it differs from the committed file.
