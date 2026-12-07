@@ -11,7 +11,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757">
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-informational">
+  <img alt="Version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-informational">
   <img alt="Node 18.17 or later" src="https://img.shields.io/badge/node-%E2%89%A518.17-339933?logo=node.js&logoColor=white">
   <a href="https://github.com/sakshaminabox/ip-intel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sakshaminabox/ip-intel/actions/workflows/ci.yml/badge.svg"></a>
 </p>
