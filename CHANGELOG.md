@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 - 2026-12-07
+
+- Security: upgrade zod to 4.6.7 or later to fix GHSA-mrhx-c7xc-m3w5 (memory exhaustion when
+  validating oversized constrained arrays, which applied to `ip_bulk_lookup`'s 100-IP limit).
+- `PRIVACY.md` now lists the local commands ip-intel can run to read key references
+  (1Password CLI and macOS Keychain).
+
 ## 0.1.0 - 2026-12-06
 
 First release.

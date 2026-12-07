@@ -31,6 +31,16 @@ Private, reserved and other special-purpose addresses are never sent to any sour
   config file, wherever you chose to put them. ip-intel reads them into memory, sends each one
   only to its own provider, and redacts them from error messages. Keys are never included in
   tool output, so Claude does not see them.
+- **Commands ip-intel runs on your machine.** ip-intel runs a local command only when you
+  give it a key reference instead of a key, and only to read that key:
+  - `op read <reference>` (the 1Password CLI) for an `op://Vault/Item/field` reference.
+    1Password may ask you to approve it, for example with Touch ID.
+  - `security find-generic-password` (built into macOS) for a `keychain:service/account`
+    reference. macOS may ask you to allow access.
+
+  Each command runs directly, without a shell, with your reference passed as plain arguments,
+  and is stopped if it takes too long. The key it returns is used as described above. ip-intel runs
+  no other local programs and installs nothing.
 - **Lookup results** are cached in memory for the current session only. ip-intel never writes
   the IPs you investigate to disk.
 - **Public range lists** (Tor exits, VPN and datacenter ranges) are cached in the plugin's

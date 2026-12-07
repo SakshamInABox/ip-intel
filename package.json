@@ -1,6 +1,6 @@
 {
   "name": "ip-intel",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Multi-source IP enrichment for threat intelligence, as a Claude plugin and MCP server.",
   "type": "module",
@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
