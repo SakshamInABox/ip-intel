@@ -22,5 +22,5 @@ acknowledgement within a week.
   checked against strict patterns first.
 - Inputs are validated with `net.isIP` before any network call. IP strings are the only
   user-controlled part of a provider URL.
-- `server/ip-intel.mjs` is generated from `src/` by `npm run build`. CI should rebuild it and
-  fail if it differs from the committed file.
+- `plugin/server/ip-intel.mjs` is generated from `src/` by `npm run build`. CI rebuilds it and
+  fails if it, or anything else in `plugin/`, differs from the committed copy.

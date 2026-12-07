@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 - 2026-12-07
+
+- The plugin now lives in `plugin/`, and the marketplace points there. Installing ip-intel no
+  longer copies the TypeScript source, tests, landing site or build tooling. Claude Code no
+  longer runs `npm install` for it, which it did because `package.json` and
+  `package-lock.json` sat in the plugin's root folder. The bundled server needs neither.
+- `npm run build` also writes the plugin's copies of the README, LICENSE, NOTICE and
+  `PRIVACY.md`, and CI checks that `plugin/` matches the source.
+
 ## 0.1.1 - 2026-12-07
 
 - Security: upgrade zod to 4.6.7 or later to fix GHSA-mrhx-c7xc-m3w5 (memory exhaustion when

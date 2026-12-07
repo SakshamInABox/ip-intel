@@ -23,11 +23,16 @@ jobs:
       - run: npm run typecheck
         if: matrix.node == 22
       - run: npm test
-      - name: Committed bundle matches source
+      - name: Committed plugin folder matches source
         run: |
           npm run build
-          git diff --exit-code -- server/ip-intel.mjs || (echo "server/ip-intel.mjs is stale. Run npm run build and commit." && exit 1)
+          git diff --exit-code -- plugin/ || (echo "plugin/ is stale. Run npm run build and commit." && exit 1)
       - name: Server starts and answers tools/list
         run: |
           printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' '{"jsonrpc":"2.0","method":"notifications/initialized"}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
-            | timeout 10 node server/ip-intel.mjs | grep -q ip_bulk_lookup
+            | timeout 10 node plugin/server/ip-intel.mjs | grep -q ip_bulk_lookup
+      - name: Plugin folder installs without npm
+        run: |
+          if ls plugin/package.json plugin/package-lock.json plugin/npm-shrinkwrap.json plugin/bun.lock plugin/bun.lockb 2>/dev/null | grep -q .; then
+            echo "plugin/ must not contain package.json or a lockfile: Claude Code would npm-install it on every install." && exit 1
+          fi

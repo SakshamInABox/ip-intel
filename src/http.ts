@@ -3,7 +3,7 @@
 
 import { ProviderError, type FetchInit, type HttpResult } from "./types.js";
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.2";
 export const USER_AGENT = `ip-intel/${VERSION} (+https://github.com/sakshaminabox/ip-intel)`;
 
 /** Largest response body accepted. Provider JSON is a few KB; range lists are a few MB. */
