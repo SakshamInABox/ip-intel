@@ -1,0 +1,33 @@
+# Secret scanning config for gitleaks (https://github.com/gitleaks/gitleaks).
+# Used by the pre-commit hook (.githooks/pre-commit) and CI (.github/workflows/secrets.yml).
+#
+# Starts from gitleaks' built-in rules, then adds rules for the ways an ip-intel key is
+# most likely to be committed. Key references (op://..., keychain:..., ${...}) are fine:
+# only literal values are flagged.
+
+title = "ip-intel"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "ip-intel-key-setting"
+description = "Literal API key assigned to an ip-intel key setting"
+regex = '''(?:IP_INTEL|CLAUDE_PLUGIN_OPTION)_(?:ABUSEIPDB|SPUR|VIRUSTOTAL|GREYNOISE|SHODAN|IPINFO)_KEY["']?\s*[:=]\s*["']?([A-Za-z0-9_\-+/=.]{16,})'''
+secretGroup = 1
+keywords = ["_key"]
+
+[[rules]]
+id = "ip-intel-config-key"
+description = "Literal API key in an ip-intel config file's keys block"
+regex = '''"(?:abuseipdb|spur|virustotal|greynoise|shodan|ipinfo)"\s*:\s*"([A-Za-z0-9_\-+/=.]{16,})"'''
+secretGroup = 1
+keywords = ["abuseipdb", "spur", "virustotal", "greynoise", "shodan", "ipinfo"]
+
+[allowlist]
+description = "Fake keys used by the test suite"
+regexTarget = "match"
+regexes = [
+  '''canary-[a-z]+-Zq8xV3mK7pLw2Rt9''',
+  '''fake-test-key-not-real-[0-9]+''',
+]
