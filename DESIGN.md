@@ -89,7 +89,7 @@ Special-purpose addresses are rejected before any gate runs, and every result li
 ## Keys
 
 Precedence: plugin settings (`userConfig`, `sensitive: true`, stored in the OS secure store)
-are passed to the server as `IP_INTEL_CFG_*`, then `IP_INTEL_*` environment variables, then
+are passed to the server as `CLAUDE_PLUGIN_OPTION_*`, then `IP_INTEL_*` environment variables, then
 `~/.config/ip-intel/config.json`. Any value can be a literal or a reference:
 
 - `op://vault/item/field`: `op read --no-newline`, which can prompt for Touch ID
@@ -133,18 +133,18 @@ The server needs Node.js 18.17 or later. The Claude desktop app ships Node, but 
 native installer doesn't, so some Claude Code users won't have it. A plugin can't install
 software when it is installed, and shouldn't do so silently anyway. Instead:
 
-- A `SessionStart` hook (`plugin/scripts/check-runtime.sh`, POSIX sh) checks for Node. It prints
-  nothing when Node is fine. When Node is missing, too old, or installed but not on Claude
-  Code's PATH (common with nvm launched from an app), it shows the user a one-line message
-  with the fix, and gives Claude the same context so it can explain and offer to run the
-  install command with the user's permission.
+- The `ip-triage` and `setup` skills tell Claude that missing ip-intel tools usually mean
+  Node is missing, too old, or not on Claude Code's PATH, and how to help the user fix it.
+  Up to 0.1.3 a `SessionStart` hook checked for Node at startup. It was removed because the
+  plugin directory accepts command hooks only from Verified organizations, and only as plain
+  scripts with no variables, command substitution or wildcards, which a version check needs.
 - The server also refuses tool calls with a clear message on Node versions older than 18.17.
 
 Alternatives considered, for a later version if Node turns out to be a common blocker:
 
 | Option | Pros | Cons |
 |---|---|---|
-| Keep Node, check at session start (current) | One small cross-platform bundle, easy to review | Users without Node install it once |
+| Keep Node, explain a missing runtime through the skills (current) | One small cross-platform bundle, easy to review | Users without Node install it once |
 | Prebuilt single-file binaries (`bun build --compile` or Node SEA) downloaded from GitHub Releases on first run | No runtime needed, same TypeScript source | About 60 MB per platform, so too big to commit; needs a small sh and PowerShell launcher, checksum verification, and runtime download of an executable, which reviewers will scrutinise |
 | Rewrite in Go | Small static binaries (about 10 MB each) | Full rewrite; same launcher and distribution questions |
 | Hosted remote MCP (for example Cloudflare Workers free tier) | Nothing to install, and works in claude.ai on the web | Users' keys pass through a server you run; keyless free tiers (GreyNoise, InternetDB) would be shared across all users; you operate a service |

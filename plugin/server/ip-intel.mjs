@@ -36768,20 +36768,20 @@ function loadSettings(env = process.env) {
   const warnings = [];
   const path = configPath(env);
   const file2 = readConfigFile(path, warnings);
-  const localOnly = bool(env.IP_INTEL_CFG_LOCAL_LOOKUPS_ONLY) === true || bool(env.IP_INTEL_LOCAL_LOOKUPS_ONLY) === true || file2.local_lookups_only === true;
-  const allowLiveReverseDns = bool(env.IP_INTEL_CFG_ALLOW_LIVE_REVERSE_DNS) ?? bool(env.IP_INTEL_ALLOW_LIVE_REVERSE_DNS) ?? file2.allow_live_reverse_dns ?? false;
+  const localOnly = bool(env.CLAUDE_PLUGIN_OPTION_LOCAL_LOOKUPS_ONLY) === true || bool(env.IP_INTEL_LOCAL_LOOKUPS_ONLY) === true || file2.local_lookups_only === true;
+  const allowLiveReverseDns = bool(env.CLAUDE_PLUGIN_OPTION_ALLOW_LIVE_REVERSE_DNS) ?? bool(env.IP_INTEL_ALLOW_LIVE_REVERSE_DNS) ?? file2.allow_live_reverse_dns ?? false;
   const disabledSources = /* @__PURE__ */ new Set([
-    ...list(env.IP_INTEL_CFG_DISABLED_SOURCES),
+    ...list(env.CLAUDE_PLUGIN_OPTION_DISABLED_SOURCES),
     ...list(env.IP_INTEL_DISABLED_SOURCES),
     ...list(file2.disabled_sources)
   ]);
-  const ttlMin = Number(clean(env.IP_INTEL_CFG_CACHE_TTL_MINUTES) ?? clean(env.IP_INTEL_CACHE_TTL_MINUTES) ?? file2.cache_ttl_minutes ?? 60);
+  const ttlMin = Number(clean(env.CLAUDE_PLUGIN_OPTION_CACHE_TTL_MINUTES) ?? clean(env.IP_INTEL_CACHE_TTL_MINUTES) ?? file2.cache_ttl_minutes ?? 60);
   const timeoutSec = Number(clean(env.IP_INTEL_TIMEOUT_SECONDS) ?? file2.timeout_seconds ?? 10);
   const dataDir = clean(env.IP_INTEL_DATA_DIR) ?? clean(env.CLAUDE_PLUGIN_DATA) ?? join(clean(env.XDG_CACHE_HOME) ?? join(homedir(), ".cache"), "ip-intel");
   const keySources = /* @__PURE__ */ new Map();
   for (const id of KEY_IDS) {
     const upper = id.toUpperCase();
-    const fromSettings = clean(env[`IP_INTEL_CFG_${upper}_KEY`]);
+    const fromSettings = clean(env[`CLAUDE_PLUGIN_OPTION_${upper}_KEY`]);
     const fromEnv = clean(env[`IP_INTEL_${upper}_KEY`]);
     const fromFile = clean(file2.keys?.[id] ? String(file2.keys[id]) : void 0);
     if (fromSettings) keySources.set(id, { value: fromSettings, origin: "plugin settings" });
@@ -36879,7 +36879,7 @@ var ProviderError = class extends Error {
 };
 
 // src/http.ts
-var VERSION = "0.1.3";
+var VERSION = "0.1.4";
 var USER_AGENT = `ip-intel/${VERSION} (+https://github.com/sakshaminabox/ip-intel)`;
 var MAX_JSON_BYTES = 2 * 1024 * 1024;
 var MAX_LIST_BYTES = 32 * 1024 * 1024;
@@ -38158,7 +38158,7 @@ var Engine = class {
   status() {
     const s = this.settings;
     return {
-      plugin: "ip-intel 0.1.3 by Saksham Anand (https://sakshamanand.com), Apache-2.0",
+      plugin: "ip-intel 0.1.4 by Saksham Anand (https://sakshamanand.com), Apache-2.0",
       local_lookups_only: s.localOnly,
       allow_live_reverse_dns: s.allowLiveReverseDns,
       cache_ttl_minutes: Math.round(s.cacheTtlMs / 6e4),

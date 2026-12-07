@@ -53,7 +53,7 @@ console.log(`Appended licenses for ${pkgs.size} bundled packages.`);
 // GitHub URLs, and the icon points at the plugin's own copy.
 for (const f of ["LICENSE", "NOTICE", "PRIVACY.md"]) copyFileSync(f, `plugin/${f}`);
 const readme = readFileSync("README.md", "utf8")
-  .replace('src="plugin/assets/icon.png"', 'src="assets/icon.png"')
+  .replace('src="plugin/.claude-plugin/icon.png"', 'src=".claude-plugin/icon.png"')
   .replace(/(\]\(|href=")(?!https?:|#|mailto:)([^)"]+)/g, (_, pre, path) => `${pre}${REPO}/${path}`);
 writeFileSync(
   "plugin/README.md",

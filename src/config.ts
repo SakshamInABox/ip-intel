@@ -11,7 +11,8 @@ export const KEY_IDS: KeyId[] = ["abuseipdb", "spur", "virustotal", "greynoise",
 
 /**
  * Where settings come from, highest precedence first:
- *  1. Plugin settings (Claude Code userConfig / desktop extension settings), passed in as IP_INTEL_CFG_* env vars.
+ *  1. Plugin settings (Claude Code userConfig / desktop extension settings), passed in as CLAUDE_PLUGIN_OPTION_* env vars
+ *     (mapped from ${user_config.*} in plugin.json and the desktop manifest.)
  *  2. Environment variables IP_INTEL_* set where Claude was launched.
  *  3. Config file: $IP_INTEL_CONFIG, else $XDG_CONFIG_HOME/ip-intel/config.json, else ~/.config/ip-intel/config.json.
  */
@@ -99,20 +100,20 @@ export function loadSettings(env: NodeJS.ProcessEnv = process.env): { settings: 
   const file = readConfigFile(path, warnings);
 
   const localOnly =
-    bool(env.IP_INTEL_CFG_LOCAL_LOOKUPS_ONLY) === true ||
+    bool(env.CLAUDE_PLUGIN_OPTION_LOCAL_LOOKUPS_ONLY) === true ||
     bool(env.IP_INTEL_LOCAL_LOOKUPS_ONLY) === true ||
     file.local_lookups_only === true;
 
   const allowLiveReverseDns =
-    bool(env.IP_INTEL_CFG_ALLOW_LIVE_REVERSE_DNS) ?? bool(env.IP_INTEL_ALLOW_LIVE_REVERSE_DNS) ?? file.allow_live_reverse_dns ?? false;
+    bool(env.CLAUDE_PLUGIN_OPTION_ALLOW_LIVE_REVERSE_DNS) ?? bool(env.IP_INTEL_ALLOW_LIVE_REVERSE_DNS) ?? file.allow_live_reverse_dns ?? false;
 
   const disabledSources = new Set([
-    ...list(env.IP_INTEL_CFG_DISABLED_SOURCES),
+    ...list(env.CLAUDE_PLUGIN_OPTION_DISABLED_SOURCES),
     ...list(env.IP_INTEL_DISABLED_SOURCES),
     ...list(file.disabled_sources),
   ]);
 
-  const ttlMin = Number(clean(env.IP_INTEL_CFG_CACHE_TTL_MINUTES) ?? clean(env.IP_INTEL_CACHE_TTL_MINUTES) ?? file.cache_ttl_minutes ?? 60);
+  const ttlMin = Number(clean(env.CLAUDE_PLUGIN_OPTION_CACHE_TTL_MINUTES) ?? clean(env.IP_INTEL_CACHE_TTL_MINUTES) ?? file.cache_ttl_minutes ?? 60);
   const timeoutSec = Number(clean(env.IP_INTEL_TIMEOUT_SECONDS) ?? file.timeout_seconds ?? 10);
 
   const dataDir =
@@ -123,7 +124,7 @@ export function loadSettings(env: NodeJS.ProcessEnv = process.env): { settings: 
   const keySources = new Map<KeyId, { value: string; origin: KeyOrigin }>();
   for (const id of KEY_IDS) {
     const upper = id.toUpperCase();
-    const fromSettings = clean(env[`IP_INTEL_CFG_${upper}_KEY`]);
+    const fromSettings = clean(env[`CLAUDE_PLUGIN_OPTION_${upper}_KEY`]);
     const fromEnv = clean(env[`IP_INTEL_${upper}_KEY`]);
     const fromFile = clean(file.keys?.[id] ? String(file.keys[id]) : undefined);
     if (fromSettings) keySources.set(id, { value: fromSettings, origin: "plugin settings" });

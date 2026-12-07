@@ -27,6 +27,10 @@ they need that, read the signals critically, and give a verdict only when it hel
   loop of single lookups. For large sets, ask whether to narrow `sources`, because slow-quota
   sources (VirusTotal free tier, 4 a minute) get deferred.
 - If you are unsure which sources are on, call `ip_intel_status` first.
+- **If the ip-intel tools aren't available**, the server didn't start, usually because Node.js
+  18.17 or later is missing or not on Claude Code's PATH. Tell the user, follow the
+  ip-intel:setup skill's troubleshooting, and don't present what you remember about an IP as
+  if it came from a lookup.
 
 ## 2. Reading the result
 
