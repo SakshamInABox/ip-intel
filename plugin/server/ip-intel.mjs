@@ -36879,7 +36879,7 @@ var ProviderError = class extends Error {
 };
 
 // src/http.ts
-var VERSION = "0.1.2";
+var VERSION = "0.1.3";
 var USER_AGENT = `ip-intel/${VERSION} (+https://github.com/sakshaminabox/ip-intel)`;
 var MAX_JSON_BYTES = 2 * 1024 * 1024;
 var MAX_LIST_BYTES = 32 * 1024 * 1024;
@@ -38158,7 +38158,7 @@ var Engine = class {
   status() {
     const s = this.settings;
     return {
-      plugin: "ip-intel 0.1.2 by Saksham Anand (https://sakshamanand.com), Apache-2.0",
+      plugin: "ip-intel 0.1.3 by Saksham Anand (https://sakshamanand.com), Apache-2.0",
       local_lookups_only: s.localOnly,
       allow_live_reverse_dns: s.allowLiveReverseDns,
       cache_ttl_minutes: Math.round(s.cacheTtlMs / 6e4),

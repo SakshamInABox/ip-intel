@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3 - 2026-12-07
+
+- README: a "Source code" section near the top explains that `server/ip-intel.mjs` is
+  generated from `src/`, what it contains, and how to rebuild it and confirm it matches.
+
 ## 0.1.2 - 2026-12-07
 
 - The plugin now lives in `plugin/`, and the marketplace points there. Installing ip-intel no
