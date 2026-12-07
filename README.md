@@ -244,7 +244,7 @@ npm run pack:mcpb              # builds the desktop extension
 claude plugin validate ./plugin --profile directory
 ```
 
-The plugin users receive is the `plugin/` folder: the bundled server, skills, hook and its own
+The plugin users receive is the `plugin/` folder: the bundled server, skills and its own
 copies of this README and the license files, all generated or kept there by `npm run build`.
 The TypeScript source is in `src/`. Each source is one adapter in `src/providers/`. [DESIGN.md](DESIGN.md) covers the architecture
 and how to add a source.
