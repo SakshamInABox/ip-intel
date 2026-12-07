@@ -1,0 +1,30 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+# Blocks commits that would add secrets. Enabled by `npm install` (the prepare script sets
+# core.hooksPath to .githooks). CI runs the same scan, so this is an early warning, not the gate.
+# In an emergency, `git commit --no-verify` skips it.
+
+status=0
+
+# 1. Files that should never be committed, whatever they contain.
+blocked=$(git diff --cached --name-only --diff-filter=ACR | grep -E '(^|/)(config\.json|\.env(\..*)?|.*\.(pem|key|p12|pfx|keystore|mcpb))$' | grep -vE '(^|/)config\.example\.json$')
+if [ -n "$blocked" ]; then
+  echo "pre-commit: these files must not be committed (they hold, or may hold, secrets):" >&2
+  echo "$blocked" | sed 's/^/  /' >&2
+  echo "Unstage them with: git restore --staged <file>" >&2
+  status=1
+fi
+
+# 2. Secret scan of the staged changes.
+if command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks git --pre-commit --staged --redact --no-banner -v --config .gitleaks.toml; then
+    echo "pre-commit: gitleaks found a possible secret in the staged changes (see above)." >&2
+    echo "Remove it, and if it was a real key, rotate it. If it is a false positive, add an allowlist entry to .gitleaks.toml." >&2
+    status=1
+  fi
+else
+  echo "pre-commit: gitleaks is not installed, so staged changes were NOT scanned for secrets." >&2
+  echo "Install it with: brew install gitleaks   (or see https://github.com/gitleaks/gitleaks#installing)" >&2
+fi
+
+exit $status

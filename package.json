@@ -18,6 +18,7 @@
     "node": ">=18.17"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc -p .",
     "test": "node scripts/build.mjs --tests && node --test .test-build/*.test.mjs",

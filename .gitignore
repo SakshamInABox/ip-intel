@@ -7,3 +7,10 @@ dist/
 config.json
 .env
 .claude/
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+config.*.json
+!config.example.json
