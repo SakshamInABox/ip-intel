@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "ip-intel",
   "displayName": "IP Intel",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Gives Claude reliable facts about IP addresses during security investigations, so it can make informed decisions. It looks up who owns an IP, where it routes, whether it is Tor, a VPN, a proxy or hosting, and what reputation services say about it. Free sources work out of the box, and you can add your own AbuseIPDB, Spur, VirusTotal, GreyNoise, Shodan or IPinfo keys for more detail.",
   "author": {
     "name": "Saksham Anand",
@@ -28,7 +28,7 @@
     "ipinfo",
     "security"
   ],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/sakshaminabox/ip-intel#readme",
   "supportUrl": "https://github.com/sakshaminabox/ip-intel/issues",
   "privacyPolicyUrl": "https://github.com/sakshaminabox/ip-intel/blob/main/PRIVACY.md",
@@ -61,17 +61,16 @@
         "${CLAUDE_PLUGIN_ROOT}/server/ip-intel.mjs"
       ],
       "env": {
-        "IP_INTEL_CFG_ABUSEIPDB_KEY": "${user_config.abuseipdb_key}",
-        "IP_INTEL_CFG_SPUR_KEY": "${user_config.spur_key}",
-        "IP_INTEL_CFG_VIRUSTOTAL_KEY": "${user_config.virustotal_key}",
-        "IP_INTEL_CFG_GREYNOISE_KEY": "${user_config.greynoise_key}",
-        "IP_INTEL_CFG_SHODAN_KEY": "${user_config.shodan_key}",
-        "IP_INTEL_CFG_IPINFO_KEY": "${user_config.ipinfo_key}",
-        "IP_INTEL_CFG_LOCAL_LOOKUPS_ONLY": "${user_config.local_lookups_only}",
-        "IP_INTEL_CFG_ALLOW_LIVE_REVERSE_DNS": "${user_config.allow_live_reverse_dns}",
-        "IP_INTEL_CFG_DISABLED_SOURCES": "${user_config.disabled_sources}",
-        "IP_INTEL_CFG_CACHE_TTL_MINUTES": "${user_config.cache_ttl_minutes}",
-        "IP_INTEL_DATA_DIR": "${CLAUDE_PLUGIN_DATA}"
+        "CLAUDE_PLUGIN_OPTION_ABUSEIPDB_KEY": "${user_config.abuseipdb_key}",
+        "CLAUDE_PLUGIN_OPTION_SPUR_KEY": "${user_config.spur_key}",
+        "CLAUDE_PLUGIN_OPTION_VIRUSTOTAL_KEY": "${user_config.virustotal_key}",
+        "CLAUDE_PLUGIN_OPTION_GREYNOISE_KEY": "${user_config.greynoise_key}",
+        "CLAUDE_PLUGIN_OPTION_SHODAN_KEY": "${user_config.shodan_key}",
+        "CLAUDE_PLUGIN_OPTION_IPINFO_KEY": "${user_config.ipinfo_key}",
+        "CLAUDE_PLUGIN_OPTION_LOCAL_LOOKUPS_ONLY": "${user_config.local_lookups_only}",
+        "CLAUDE_PLUGIN_OPTION_ALLOW_LIVE_REVERSE_DNS": "${user_config.allow_live_reverse_dns}",
+        "CLAUDE_PLUGIN_OPTION_DISABLED_SOURCES": "${user_config.disabled_sources}",
+        "CLAUDE_PLUGIN_OPTION_CACHE_TTL_MINUTES": "${user_config.cache_ttl_minutes}"
       }
     }
   },

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.1.4 - 2026-12-07
+
+Changes for Anthropic's plugin directory checks.
+
+- Removed the SessionStart hook that checked for Node.js. The directory accepts command hooks
+  only from Verified organizations, and only as plain scripts with no variables, command
+  substitution or wildcards, which a version check needs. The `ip-triage` and `setup` skills
+  now tell Claude how to recognise and help fix a missing or unreachable Node.js.
+- Moved the plugin icon to `.claude-plugin/icon.png`.
+- Plugin settings reach the server as `CLAUDE_PLUGIN_OPTION_*` instead of `IP_INTEL_CFG_*`.
+  The plugin no longer passes `IP_INTEL_DATA_DIR`. The server reads `CLAUDE_PLUGIN_DATA`,
+  which Claude Code sets for it. `IP_INTEL_*` variables you set yourself work as before.
+
+## 0.1.3 - 2026-12-07
+
+- README: a "Source code" section near the top explains that `server/ip-intel.mjs` is
+  generated from `src/`, what it contains, and how to rebuild it and confirm it matches.
+
 ## 0.1.2 - 2026-12-07
 
 - The plugin now lives in `plugin/`, and the marketplace points there. Installing ip-intel no

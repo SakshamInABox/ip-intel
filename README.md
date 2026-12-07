@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="plugin/assets/icon.png" alt="" width="96">
+  <img src="plugin/.claude-plugin/icon.png" alt="" width="96">
 </p>
 
 <h1 align="center">IP Intelligence Plugin for Claude</h1>
@@ -11,7 +11,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757">
-  <img alt="Version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-informational">
+  <img alt="Version 0.1.4" src="https://img.shields.io/badge/version-0.1.4-informational">
   <img alt="Node 18.17 or later" src="https://img.shields.io/badge/node-%E2%89%A518.17-339933?logo=node.js&logoColor=white">
   <a href="https://github.com/sakshaminabox/ip-intel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sakshaminabox/ip-intel/actions/workflows/ci.yml/badge.svg"></a>
 </p>
@@ -47,6 +47,16 @@ flowchart LR
   P -->|facts, signals, sources,<br/>who saw the lookup| C
   C -->|evidence-based answer| A
 ```
+
+### Source code
+
+The MCP server the plugin runs, `server/ip-intel.mjs` in the plugin folder, is generated, not
+hand-written. It is the TypeScript in
+[`src/`](https://github.com/sakshaminabox/ip-intel/tree/main/src) bundled by esbuild,
+unminified, with the license text of every bundled package at the end. About 65 KiB of it is
+ip-intel's own code. The rest is the MCP SDK, zod and ajv. To check it, clone the repository at
+the release tag and run `npm ci && npm run build`: the result matches the committed file byte
+for byte, and CI checks this on every commit.
 
 ## Install
 
@@ -202,8 +212,8 @@ environment variables, then the config file.
 
 ## Troubleshooting
 
-- "ip-intel: IP lookups are unavailable" at startup means Node.js is missing, too old, or not
-  on the PATH Claude Code uses. See [Prerequisites](#prerequisites-installing-nodejs).
+- ip-intel's tools are missing in Claude Code: Node.js is missing, too old, or not on the PATH
+  Claude Code uses. See [Prerequisites](#prerequisites-installing-nodejs).
 - A source showing `no API key` needs a key. See [API keys and settings](#api-keys-and-settings).
 - A source showing `rate limited` pauses itself until the provider's limit resets.
 - If settings text looks out of date after an update, run `/reload-plugins`.
@@ -222,8 +232,8 @@ prefix a command with `!`, for example `!brew install node`.
    - Anything else: the LTS installer from [nodejs.org](https://nodejs.org)
 3. Open a new terminal, confirm with `node --version`, then run `/reload-plugins` in Claude Code.
 
-If Node is installed but Claude Code can't find it (common with nvm when Claude Code is opened
-from an app), the startup message says so and shows where Node was found.
+ip-intel can't check for Node when a session starts, because Anthropic's plugin directory doesn't
+allow startup scripts. If its tools don't appear, ask Claude to help set up ip-intel.
 
 ## Development
 
@@ -234,7 +244,7 @@ npm run pack:mcpb              # builds the desktop extension
 claude plugin validate ./plugin --profile directory
 ```
 
-The plugin users receive is the `plugin/` folder: the bundled server, skills, hook and its own
+The plugin users receive is the `plugin/` folder: the bundled server, skills and its own
 copies of this README and the license files, all generated or kept there by `npm run build`.
 The TypeScript source is in `src/`. Each source is one adapter in `src/providers/`. [DESIGN.md](DESIGN.md) covers the architecture
 and how to add a source.

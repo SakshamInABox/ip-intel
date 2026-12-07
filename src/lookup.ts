@@ -369,7 +369,7 @@ export class Engine {
   status(): Record<string, unknown> {
     const s = this.settings;
     return {
-      plugin: "ip-intel 0.1.2 by Saksham Anand (https://sakshamanand.com), Apache-2.0",
+      plugin: "ip-intel 0.1.4 by Saksham Anand (https://sakshamanand.com), Apache-2.0",
       local_lookups_only: s.localOnly,
       allow_live_reverse_dns: s.allowLiveReverseDns,
       cache_ttl_minutes: Math.round(s.cacheTtlMs / 60_000),

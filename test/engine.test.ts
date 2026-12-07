@@ -55,7 +55,7 @@ test("local lookups only runs local sources only, and settings cannot be loosene
   assert.deepEqual(ran, ["loc"]);
 
   ran.length = 0;
-  const e2 = engineWith({ IP_INTEL_CFG_LOCAL_LOOKUPS_ONLY: "true" }, providers);
+  const e2 = engineWith({ CLAUDE_PLUGIN_OPTION_LOCAL_LOOKUPS_ONLY: "true" }, providers);
   const r = await e2.lookup("8.8.8.8", { localOnly: false });
   assert.deepEqual(ran, ["loc"]);
   assert.deepEqual(r.disclosed_to, []);
@@ -66,14 +66,14 @@ test("owner-visible sources need allow_live_reverse_dns", async () => {
   const active = fake({ id: "ptr", exposure: "owner-visible", lookup: async () => (ran.push("ptr"), { found: true, facts: {}, signals: [] }) });
   await engineWith({}, [active]).lookup("8.8.8.8");
   assert.deepEqual(ran, []);
-  const r = await engineWith({ IP_INTEL_CFG_ALLOW_LIVE_REVERSE_DNS: "true" }, [active]).lookup("8.8.8.8");
+  const r = await engineWith({ CLAUDE_PLUGIN_OPTION_ALLOW_LIVE_REVERSE_DNS: "true" }, [active]).lookup("8.8.8.8");
   assert.deepEqual(ran, ["ptr"]);
   assert.ok((r.notices as string[]).some((n) => n.includes("owner could see")));
 });
 
 test("keyed providers without a key are listed, not run; unsubstituted placeholders count as unset", async () => {
   const keyed = fake({ id: "spur", tier: "keyed", keyId: "spur" });
-  const r = await engineWith({ IP_INTEL_CFG_SPUR_KEY: "${user_config.spur_key}" }, [keyed]).lookup("8.8.8.8");
+  const r = await engineWith({ CLAUDE_PLUGIN_OPTION_SPUR_KEY: "${user_config.spur_key}" }, [keyed]).lookup("8.8.8.8");
   assert.deepEqual(r.not_configured, ["spur"]);
 });
 
@@ -87,7 +87,7 @@ test("keys are redacted from errors, including URLs", async () => {
       throw new Error(`boom ${k} https://x.test/?key=${k}&a=1`);
     },
   });
-  const r = await engineWith({ IP_INTEL_CFG_ABUSEIPDB_KEY: SECRET }, [leaky]).lookup("8.8.8.8");
+  const r = await engineWith({ CLAUDE_PLUGIN_OPTION_ABUSEIPDB_KEY: SECRET }, [leaky]).lookup("8.8.8.8");
   const text = JSON.stringify(r);
   assert.ok(!text.includes(SECRET), "secret leaked into output");
   assert.ok(text.includes("[REDACTED]"));

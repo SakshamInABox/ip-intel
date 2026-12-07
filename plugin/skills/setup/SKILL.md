@@ -84,12 +84,16 @@ and confirm the new source reports `ok`.
 
 ## Troubleshooting
 
-- ip-intel tools are missing, or a session started with "ip-intel: IP lookups are
-  unavailable": the server needs Node.js 18.17 or later on Claude Code's PATH. Follow that
-  message. The install runs in the user's terminal, not in a Claude prompt: for example
-  `brew install node` on a Mac with Homebrew, or the LTS installer from nodejs.org. Offer to
-  run it for them only if they agree, then tell them to run `/reload-plugins` or restart
-  Claude Code.
+- ip-intel tools are missing: the server needs Node.js 18.17 or later on Claude Code's PATH,
+  and ip-intel has no startup check to report this, because the plugin directory doesn't
+  allow startup scripts. Ask the user to run `node --version` in their terminal. If Node is
+  missing or older than 18.17, the install runs in the user's terminal, not in a Claude
+  prompt: for example `brew install node` on a Mac with Homebrew, `winget install
+  OpenJS.NodeJS.LTS` on Windows, or the LTS installer from nodejs.org. If the version is fine,
+  Claude Code was probably opened from an app and doesn't see a Node installed with nvm, fnm
+  or asdf: start Claude Code from a terminal where `node` works, or with nvm run
+  `nvm alias default node`. Offer to run a command for them only if they agree, then tell
+  them to run `/reload-plugins` or restart Claude Code.
 - `rejected the API key or plan (HTTP 401/403)`: wrong key, expired plan, or (GreyNoise) a
   free key on the paid endpoint, which falls back to community automatically.
 - `'op' is not installed` / `failed`: install the 1Password CLI, turn on app integration, and
