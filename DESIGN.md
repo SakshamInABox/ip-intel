@@ -27,15 +27,15 @@ persisting investigation history, and automated blocking.
 Claude Code / Claude desktop
    │  stdio (MCP)
    ▼
-server/ip-intel.mjs   one bundled file, no npm install at runtime
+plugin/server/ip-intel.mjs   one bundled file, no npm install at runtime
    ├─ ip.ts         parse, refang, IPv4-mapped unwrap, special-purpose ranges, RangeSet
    ├─ config.ts     settings precedence, KeyStore (lazy resolution, redaction)
    ├─ secrets.ts    op:// and keychain: references via execFile
    ├─ lookup.ts     Engine: gating, pacing, cooldowns, cache, merge, conflicts, headline
    ├─ lists.ts      on-disk cache for public range lists
    └─ providers/*   one adapter per source, all implementing the same Provider interface
-skills/ip-triage    how to use the tools, interpret signals, write a verdict
-skills/setup        key setup without keys ever entering the chat
+plugin/skills/ip-triage    how to use the tools, interpret signals, write a verdict
+plugin/skills/setup        key setup without keys ever entering the chat
 ```
 
 **Why a local MCP server and not a skill with scripts:** tools give Claude typed inputs and
@@ -133,7 +133,7 @@ The server needs Node.js 18.17 or later. The Claude desktop app ships Node, but 
 native installer doesn't, so some Claude Code users won't have it. A plugin can't install
 software when it is installed, and shouldn't do so silently anyway. Instead:
 
-- A `SessionStart` hook (`scripts/check-runtime.sh`, POSIX sh) checks for Node. It prints
+- A `SessionStart` hook (`plugin/scripts/check-runtime.sh`, POSIX sh) checks for Node. It prints
   nothing when Node is fine. When Node is missing, too old, or installed but not on Claude
   Code's PATH (common with nvm launched from an app), it shows the user a one-line message
   with the fix, and gives Claude the same context so it can explain and offer to run the

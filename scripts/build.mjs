@@ -1,12 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Saksham Anand (https://sakshamanand.com). See NOTICE.
 //
-// Bundles the MCP server into one dependency-free file (server/ip-intel.mjs) that is
-// committed to the repo, so installing the plugin needs no `npm install`.
+// Bundles the MCP server into one dependency-free file (plugin/server/ip-intel.mjs) that is
+// committed to the repo, so installing the plugin needs no `npm install`. Also copies the
+// README, LICENSE, NOTICE and PRIVACY.md into plugin/, because plugin/ is the only folder
+// users receive. The plugin folder deliberately has no package.json or lockfile: Claude Code
+// would otherwise npm-install them on every install.
 
 import { build } from "esbuild";
-import { appendFileSync, existsSync, readdirSync, readFileSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
+const OUT = "plugin/server/ip-intel.mjs";
+const REPO = "https://github.com/sakshaminabox/ip-intel/blob/main";
 
 const banner = `// ip-intel - multi-source IP enrichment for threat intelligence
 // Copyright 2026 Saksham Anand (https://sakshamanand.com)
@@ -17,7 +23,7 @@ const banner = `// ip-intel - multi-source IP enrichment for threat intelligence
 const result = await build({
   entryPoints: ["src/index.ts"],
   metafile: true,
-  outfile: "server/ip-intel.mjs",
+  outfile: OUT,
   bundle: true,
   platform: "node",
   format: "esm",
@@ -40,8 +46,19 @@ for (const dir of [...pkgs].sort()) {
   notices += `\n * ----------------------------------------------------------------\n * ${pkg.name}@${pkg.version} (${pkg.license ?? "see package"})\n *\n`;
   notices += (file ? readFileSync(file, "utf8") : `License: ${pkg.license}`).replace(/\*\//g, "* /").split("\n").map((l) => ` * ${l}`.trimEnd()).join("\n");
 }
-appendFileSync("server/ip-intel.mjs", `${notices}\n */\n`);
+appendFileSync(OUT, `${notices}\n */\n`);
 console.log(`Appended licenses for ${pkgs.size} bundled packages.`);
+
+// Plugin copies of the repo documents. README links that point into the repo become
+// GitHub URLs, and the icon points at the plugin's own copy.
+for (const f of ["LICENSE", "NOTICE", "PRIVACY.md"]) copyFileSync(f, `plugin/${f}`);
+const readme = readFileSync("README.md", "utf8")
+  .replace('src="plugin/assets/icon.png"', 'src="assets/icon.png"')
+  .replace(/(\]\(|href=")(?!https?:|#|mailto:)([^)"]+)/g, (_, pre, path) => `${pre}${REPO}/${path}`);
+writeFileSync(
+  "plugin/README.md",
+  `<!-- Generated from the repository README by scripts/build.mjs. Edit ../README.md instead. -->\n${readme}`,
+);
 
 if (process.argv.includes("--tests")) {
   const tests = readdirSync("test").filter((f) => f.endsWith(".test.ts")).map((f) => `test/${f}`);

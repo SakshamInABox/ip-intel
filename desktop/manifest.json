@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "ip-intel",
   "display_name": "IP Intel",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "IP enrichment that helps Claude make informed decisions during security investigations.",
   "long_description": "Gives Claude reliable facts about IP addresses during security investigations, so it can make informed decisions. It looks up who owns an IP, where it routes, whether it is Tor, a VPN, a proxy or hosting, and what reputation services say about it. Free sources work out of the box, and you can add your own AbuseIPDB, Spur, VirusTotal, GreyNoise, Shodan or IPinfo keys for more detail.",
   "author": {

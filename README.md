@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" alt="" width="96">
+  <img src="plugin/assets/icon.png" alt="" width="96">
 </p>
 
 <h1 align="center">IP Intelligence Plugin for Claude</h1>
@@ -11,7 +11,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757">
-  <img alt="Version 0.1.1" src="https://img.shields.io/badge/version-0.1.1-informational">
+  <img alt="Version 0.1.2" src="https://img.shields.io/badge/version-0.1.2-informational">
   <img alt="Node 18.17 or later" src="https://img.shields.io/badge/node-%E2%89%A518.17-339933?logo=node.js&logoColor=white">
   <a href="https://github.com/sakshaminabox/ip-intel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sakshaminabox/ip-intel/actions/workflows/ci.yml/badge.svg"></a>
 </p>
@@ -229,12 +229,14 @@ from an app), the startup message says so and shows where Node was found.
 
 ```
 npm install && npm test        # unit tests
-npm run build                  # bundles src/ into server/ip-intel.mjs (committed)
+npm run build                  # bundles src/ into plugin/server/ip-intel.mjs (committed)
 npm run pack:mcpb              # builds the desktop extension
-claude plugin validate . --profile directory
+claude plugin validate ./plugin --profile directory
 ```
 
-Each source is one adapter in `src/providers/`. [DESIGN.md](DESIGN.md) covers the architecture
+The plugin users receive is the `plugin/` folder: the bundled server, skills, hook and its own
+copies of this README and the license files, all generated or kept there by `npm run build`.
+The TypeScript source is in `src/`. Each source is one adapter in `src/providers/`. [DESIGN.md](DESIGN.md) covers the architecture
 and how to add a source.
 
 ## Disclaimer

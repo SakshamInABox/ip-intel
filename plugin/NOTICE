@@ -1,0 +1,44 @@
+ip-intel
+Copyright 2026 Saksham Anand
+
+Created and maintained by Saksham Anand
+https://sakshamanand.com
+https://github.com/sakshaminabox/ip-intel
+
+This product includes software developed by Saksham Anand.
+
+Under section 4(d) of the Apache License, Version 2.0, any redistribution
+of this work or of a derivative work must keep a readable copy of the
+attribution notices in this NOTICE file. Credit Saksham Anand as the
+original author in any NOTICE file, documentation or "about" display that
+you distribute with your version.
+
+-----------------------------------------------------------------------------
+Third-party software bundled in server/ip-intel.mjs
+-----------------------------------------------------------------------------
+
+The bundled server includes the Model Context Protocol TypeScript SDK
+(MIT License, Copyright (c) 2024 Anthropic, PBC), Zod (MIT License,
+Copyright (c) 2025 Colin McDonnell) and their dependencies. Their license
+texts are reproduced at the end of server/ip-intel.mjs.
+
+-----------------------------------------------------------------------------
+Third-party data sources
+-----------------------------------------------------------------------------
+
+ip-intel queries, and may cache on the user's machine, data from third-party
+services. That data is not part of this work and stays under its owners'
+terms. In particular:
+
+- X4BNet lists_vpn (https://github.com/X4BNet/lists_vpn), MIT License,
+  Copyright (c) X4B (Mathew Heard). Some generated lists derive from the
+  IPLocate database, licensed CC BY-SA 4.0.
+- The Tor Project bulk exit list (https://check.torproject.org/torbulkexitlist).
+- Shodan InternetDB (https://internetdb.shodan.io), free for non-commercial use.
+- Team Cymru IP to ASN mapping (https://team-cymru.com/ip-asn-mapping).
+- Regional Internet Registry RDAP services via https://rdap.org.
+- GreyNoise, AbuseIPDB, Spur, VirusTotal, IPinfo and Shodan APIs, used with
+  keys supplied by each user under that user's own agreement with the provider.
+
+All product names and trademarks belong to their respective owners. ip-intel
+is not affiliated with or endorsed by any of these providers, or by Anthropic.
